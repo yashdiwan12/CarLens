@@ -1,4 +1,4 @@
-# CarVal AI — Car Value Predictor
+# CarLens — Car Value Predictor
 
 An ML-powered used car resale price estimator with a glassmorphism dark UI.
 
@@ -35,7 +35,7 @@ An ML-powered used car resale price estimator with a glassmorphism dark UI.
 ## Project Structure
 
 ```
-car-value-predictor/
+CarLens/
 ├── models/              # Saved ML pipeline (.pkl) — auto-generated
 ├── src/
 │   └── train.py         # Synthetic data generation & model training
@@ -55,8 +55,8 @@ car-value-predictor/
 
 ```bash
 # 1. Clone the repo
-git clone https://github.com/<your-username>/car-value-predictor.git
-cd car-value-predictor
+git clone https://github.com/yashdiwan12/CarLens.git
+cd CarLens
 
 # 2. Install dependencies
 pip install -r requirements.txt
@@ -76,10 +76,10 @@ Open **http://127.0.0.1:5000** in your browser.
 
 ```bash
 # Build image (trains model inside the container)
-docker build -t carval-ai .
+docker build -t carlens .
 
 # Run container
-docker run -p 5000:5000 carval-ai
+docker run -p 5000:5000 carlens
 ```
 
 Then open **http://localhost:5000**.
