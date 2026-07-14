@@ -212,3 +212,43 @@ Lakhs  →  USD      :  USD    = lakhs × 100,000 / 84
 ```
 
 ---
+
+## Deployment — Render
+
+CarLens AI can be deployed for free on **[Render](https://render.com)** directly from the GitHub repository. The `render.yaml` Blueprint handles everything automatically.
+
+### How it works
+
+```yaml
+# render.yaml
+services:
+  - type: web
+    name: carlens-ai
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt && python src/train.py"
+    startCommand: "gunicorn app:app"
+```
+
+| Step | What happens |
+|---|---|
+| **Build** | Installs all Python dependencies from `requirements.txt` |
+| **Train** | Runs `src/train.py` — generates `models/model.pkl` inside the container |
+| **Start** | Serves the app via `gunicorn` (production WSGI server) on the PORT Render assigns |
+
+### Steps
+
+1. **Push** the repo to GitHub (including `render.yaml`)
+2. Go to **[dashboard.render.com](https://dashboard.render.com)** → **New → Web Service**
+3. Connect your GitHub account and select the **CarLens** repository
+4. Render auto-detects `render.yaml` — click **Deploy**
+5. Wait ~2–3 minutes for the build to finish
+6. Your live URL will be: `https://carlens-ai.onrender.com`
+
+> **Free tier note:** Render's free plan spins down the service after 15 minutes of inactivity. The first request after sleep may take ~30 seconds to wake up.
+
+---
+
+## License
+
+MIT — free to use, modify, and distribute.
