@@ -20,5 +20,5 @@ EXPOSE 5000
 ENV FLASK_APP=app.py
 ENV FLASK_ENV=production
 
-# Run with gunicorn in production; fall back to Flask dev server
-CMD ["python", "app.py"]
+# Run with gunicorn in production
+CMD gunicorn -b 0.0.0.0:${PORT:-5000} app:app

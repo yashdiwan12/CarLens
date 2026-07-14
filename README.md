@@ -243,7 +243,7 @@ services:
 3. Connect your GitHub account and select the **CarLens** repository
 4. Render auto-detects `render.yaml` — click **Deploy**
 5. Wait ~2–3 minutes for the build to finish
-6. Your live URL will be: `https://carlens-ai.onrender.com`
+6. Your live URL will be: `https://carlensapp.onrender.com`
 
 > **Free tier note:** Render's free plan spins down the service after 15 minutes of inactivity. The first request after sleep may take ~30 seconds to wake up.
 
